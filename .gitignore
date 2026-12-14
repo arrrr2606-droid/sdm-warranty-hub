@@ -1,0 +1,6 @@
+data/
+.env
+node_modules/
+scripts/extract_pdf
+.DS_Store
+*.log

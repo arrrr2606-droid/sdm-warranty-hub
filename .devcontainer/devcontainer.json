@@ -1,0 +1,13 @@
+{
+  "name": "SDM Warranty Hub",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-rus",
+  "postAttachCommand": "HOST=0.0.0.0 PORT=3456 node server.mjs",
+  "forwardPorts": [3456],
+  "portsAttributes": {
+    "3456": {
+      "label": "SDM Warranty Hub",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}

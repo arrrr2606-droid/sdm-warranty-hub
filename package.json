@@ -1,0 +1,9 @@
+{
+  "name": "sdm-warranty-hub",
+  "version": "1.0.0",
+  "description": "Система автоматизации гарантийной и сервисной работы дилера ООО «АЛЬФА МАШИНЕРИ» (UMG / ООО «СДМ»)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

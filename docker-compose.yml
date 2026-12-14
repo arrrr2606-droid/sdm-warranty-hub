@@ -1,0 +1,14 @@
+services:
+  sdm-warranty-hub:
+    build: .
+    container_name: sdm-warranty-hub
+    restart: unless-stopped
+    ports:
+      - "3456:3456"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3456
+      - AUTH_USER=${AUTH_USER:-admin}
+      - AUTH_PASS=${AUTH_PASS:-change-me-please}
+    volumes:
+      - ./data:/app/data

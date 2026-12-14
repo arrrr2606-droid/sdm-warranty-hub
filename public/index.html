@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMG / СДМ — Автоматизация гарантии</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">UMG</div>
+        <div>
+          <div class="brand-title">АЛЬФА МАШИНЕРИ</div>
+          <div class="brand-sub">Гарантия и сервис СДМ</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="main-nav">
+        <button class="nav-btn active" data-tab="dashboard">
+          <span>Дашборд и сроки</span>
+          <span class="nav-badge danger" id="badge-alerts">0</span>
+        </button>
+        <button class="nav-btn" data-tab="claims">
+          <span>Рекламации (4.1–4.9)</span>
+          <span class="nav-badge" id="badge-claims">0</span>
+        </button>
+        <button class="nav-btn" data-tab="ave">
+          <span>Ввод в эксплуатацию</span>
+          <span class="nav-badge" id="badge-ave">0</span>
+        </button>
+        <button class="nav-btn" data-tab="parts">
+          <span>Склад деталей (180 дн.)</span>
+          <span class="nav-badge" id="badge-parts">0</span>
+        </button>
+        <button class="nav-btn" data-tab="reports">
+          <span>Закрытие (4.6 / 4.7)</span>
+          <span class="nav-badge" id="badge-reports">0</span>
+        </button>
+        <button class="nav-btn" data-tab="subsidies">
+          <span>Субсидии (Минпромторг)</span>
+          <span class="nav-badge danger" id="badge-subsidies">0</span>
+        </button>
+        <button class="nav-btn" data-tab="settings">
+          <span>Настройки и 1С / TG</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="https://web1c.umg-sdm.com/erp24/ru/" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;text-decoration:none;margin-bottom:8px;">Открыть 1С:ERP СДМ ↗</a>
+        <div id="storage-mode-badge" style="margin-bottom:4px;">Режим: локальный</div>
+        <button id="btn-logout-cloud" class="btn btn-outline btn-sm" style="display:none;width:100%;justify-content:center;margin-top:6px;background:rgba(255,255,255,0.08);color:#cbd5e1;border-color:rgba(255,255,255,0.15);">Сменить ключ доступа</button>
+      </div>
+    </aside>
+
+    <main class="main" id="app-root">
+      <div class="card">Загрузка системы...</div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
