@@ -119,6 +119,15 @@ function createEmptyDb() {
 }
 
 async function readCloudDb() {
+  const cfg = getCloudConfig();
+  if (cfg.token.startsWith('github_pat_') && cfg.token.length < 80) {
+    throw new Error(`Токен скопирован не полностью (${cfg.token.length} симв., а должно быть ~93). Нажмите на GitHub кнопку «Regenerate token» и скопируйте его через иконку копирования (два квадратика).`);
+  }
+  // Проверяем доступ к самому репозиторию до чтения файла
+  const repoCheck = await ghFetch('');
+  if (repoCheck.status === 404) {
+    throw new Error(`Токен не видит приватный репозиторий ${cfg.owner}/${cfg.repo}. Проверьте в настройках токена: 1) выбран именно «${cfg.repo}» (с замочком); 2) добавлено разрешение «Содержимое (Contents): Чтение и запись»; 3) нажата кнопка «Обновить».`);
+  }
   const res = await ghFetch(`/contents/db.json?t=${Date.now()}`);
   if (res.status === 404) {
     const empty = createEmptyDb();
