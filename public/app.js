@@ -4,6 +4,7 @@ import {
   getCloudConfig,
   setCloudConfig,
   clearCloudToken,
+  buildInviteLink,
   apiRequest,
   resolveAssetUrl,
   download1cCsv
@@ -1242,7 +1243,7 @@ function renderSettings() {
         • <code>GET /api/export/1c</code> — готовый CSV-реестр актов и сумм возмещения для загрузки в 1С
       </div>
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-        <span class="muted" style="font-size:12.5px;">Хотите начать работу с чистого листа и удалить все тестовые/демо записи (реквизиты ООО «АЛЬФА МАШИНЕРИ» сохранятся)?</span>
+        ${IS_CLOUD_MODE ? `<button type="button" class="btn btn-primary btn-sm" id="btn-copy-invite">Скопировать ссылку-приглашение для сотрудника (под ключ)</button>` : '<span class="muted" style="font-size:12.5px;">Хотите начать работу с чистого листа и удалить все тестовые/демо записи (реквизиты сохранятся)?</span>'}
         <button type="button" class="btn btn-danger btn-sm" id="btn-clear-all-data">Очистить все записи</button>
       </div>
     </form>
@@ -2037,6 +2038,20 @@ function bindEvents() {
       if (win) win.document.write(`<iframe src="${dataUrl}" style="width:100%;height:100%;border:none;"></iframe>`);
     };
   });
+
+  // Copy invite link for staff (auto-connects without GitHub login)
+  const btnInvite = document.getElementById('btn-copy-invite');
+  if (btnInvite) {
+    btnInvite.onclick = async () => {
+      const link = buildInviteLink();
+      try {
+        await navigator.clipboard.writeText(link);
+        toast('Ссылка-приглашение скопирована! Отправьте сотруднику — он войдет сразу без ввода ключа.');
+      } catch {
+        prompt('Скопируйте ссылку для сотрудника:', link);
+      }
+    };
+  }
 
   // Settings form
   const settingsForm = document.getElementById('settings-form');

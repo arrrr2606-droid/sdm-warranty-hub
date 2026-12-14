@@ -8,11 +8,28 @@ const DEFAULT_DATA_REPO = 'sdm-warranty-data';
 export const IS_CLOUD_MODE = !['127.0.0.1', 'localhost'].includes(window.location.hostname);
 
 export function getCloudConfig() {
+  // Автоподхват ключа из ссылки-приглашения (#key=...) с мгновенной очисткой адресной строки
+  if (IS_CLOUD_MODE && window.location.hash && window.location.hash.includes('key=')) {
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    const key = params.get('key');
+    const owner = params.get('owner') || DEFAULT_OWNER;
+    const repo = params.get('repo') || DEFAULT_DATA_REPO;
+    if (key) {
+      setCloudConfig({ owner, repo, token: key });
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }
   try {
     const raw = localStorage.getItem(CFG_KEY);
     if (raw) return JSON.parse(raw);
   } catch { /* ignore */ }
   return { owner: DEFAULT_OWNER, repo: DEFAULT_DATA_REPO, token: '' };
+}
+
+export function buildInviteLink() {
+  const cfg = getCloudConfig();
+  const base = `${window.location.origin}${window.location.pathname}`;
+  return `${base}#key=${encodeURIComponent(cfg.token)}`;
 }
 
 export function setCloudConfig(cfg) {
